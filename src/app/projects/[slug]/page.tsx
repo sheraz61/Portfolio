@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         image: project.preview
             ? {
                   url: project.preview.cover,
-                  // Video thumbnails are full-HD frames; screenshots are 1200x750
-                  ...(project.video ? { width: 1920, height: 1080 } : { width: 1200, height: 750 }),
+                  // Video thumbnails are 1280px frames from Cloudinary; screenshots are 1200x750
+                  ...(project.video ? { width: 1280, height: 720 } : { width: 1200, height: 750 }),
                   alt: `${project.name} screenshot`,
               }
             : undefined,

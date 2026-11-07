@@ -19,7 +19,7 @@ export type Project = {
     github: string
     vercel?: string
     /**
-     * Walkthrough video, e.g. '/projects/learnex.mp4'. Needs `preview.cover` as its thumbnail.
+     * Walkthrough video URL (local path or Cloudinary). Needs `preview.cover` as its thumbnail.
      * When set it replaces the screenshots everywhere: muted, no controls, plays once on hover.
      */
     video?: string
@@ -48,6 +48,15 @@ export type Project = {
         stack: string[]
     }
 }
+
+/*
+ * Walkthrough videos are hosted on Cloudinary. Each one is served resized to 1280px with the
+ * format and quality picked per browser, and its first frame (the title card) is the thumbnail,
+ * kept as a plain JPEG so link previews on social sites can always read it.
+ */
+const CLOUDINARY_VIDEO = 'https://res.cloudinary.com/dtixxu1rw/video/upload'
+const cloudinaryVideo = (id: string) => `${CLOUDINARY_VIDEO}/f_auto,q_auto,w_1280/${id}.mp4`
+const cloudinaryPoster = (id: string) => `${CLOUDINARY_VIDEO}/so_0,q_auto,w_1280/${id}.jpg`
 
 /* Every project, including hidden ones. Use `projects` below for what the site shows. */
 const allProjects: Project[] = [
@@ -88,8 +97,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/learnex',
         vercel: 'https://learn-ex-client.vercel.app/',
-        video: '/projects/learnex.mp4',
-        preview: { cover: '/projects/learnex.jpg' },
+        video: cloudinaryVideo('v1794076248/learnex_mlls4u'),
+        preview: { cover: cloudinaryPoster('v1794076248/learnex_mlls4u') },
         featured: {
             order: 1,
             tagline: 'E-learning platform',
@@ -130,8 +139,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/CampusGaurd',
         vercel: 'https://campus-gaurd-five.vercel.app/',
-        video: '/projects/campus%20guard.mp4',
-        preview: { cover: '/projects/campus.jpg' },
+        video: cloudinaryVideo('v1794076297/campus_guard_j80wkt'),
+        preview: { cover: cloudinaryPoster('v1794076297/campus_guard_j80wkt') },
         featured: {
             order: 2,
             tagline: 'AI campus safety system',
@@ -176,8 +185,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/vendora',
         vercel: 'https://multi-vendor-ecom-seven.vercel.app/',
-        video: '/projects/vendora.mp4',
-        preview: { cover: '/projects/vendora.jpg' },
+        video: cloudinaryVideo('v1794076149/vendora_xcvjip'),
+        preview: { cover: cloudinaryPoster('v1794076149/vendora_xcvjip') },
         featured: {
             order: 3,
             tagline: 'Multi-vendor marketplace',
@@ -220,8 +229,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/interviewprep',
         vercel: 'https://ai-mockly.vercel.app/',
-        video: '/projects/mockly.mp4',
-        preview: { cover: '/projects/mockly.jpg' },
+        video: cloudinaryVideo('v1794076022/mockly_iowpe3'),
+        preview: { cover: cloudinaryPoster('v1794076022/mockly_iowpe3') },
     },
     {
         slug: 'campusconnect',
