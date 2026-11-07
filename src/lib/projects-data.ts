@@ -19,8 +19,8 @@ export type Project = {
     github: string
     vercel?: string
     /**
-     * Screen recording for the project page, e.g. '/projects/videos/learnex.mp4'.
-     * When set it replaces the screenshot there (muted, looping, with the cover as poster).
+     * Walkthrough video, e.g. '/projects/learnex.mp4'. Needs `preview.cover` as its thumbnail.
+     * When set it replaces the screenshots everywhere: muted, no controls, plays once on hover.
      */
     video?: string
     /** Screenshots of the live demo, used by the home page showcase */
@@ -88,7 +88,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/learnex',
         vercel: 'https://learn-ex-client.vercel.app/',
-        preview: { cover: '/projects/learnex.webp', full: { src: '/projects/learnex-full.webp', height: 3640 } },
+        video: '/projects/learnex.mp4',
+        preview: { cover: '/projects/learnex.jpg' },
         featured: {
             order: 1,
             tagline: 'E-learning platform',
@@ -129,7 +130,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/CampusGaurd',
         vercel: 'https://campus-gaurd-five.vercel.app/',
-        preview: { cover: '/projects/campusguard.webp' },
+        video: '/projects/campus%20guard.mp4',
+        preview: { cover: '/projects/campus.jpg' },
         featured: {
             order: 2,
             tagline: 'AI campus safety system',
@@ -174,7 +176,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/vendora',
         vercel: 'https://multi-vendor-ecom-seven.vercel.app/',
-        preview: { cover: '/projects/vendora.webp', full: { src: '/projects/vendora-full.webp', height: 3303 } },
+        video: '/projects/vendora.mp4',
+        preview: { cover: '/projects/vendora.jpg' },
         featured: {
             order: 3,
             tagline: 'Multi-vendor marketplace',
@@ -217,7 +220,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/interviewprep',
         vercel: 'https://ai-mockly.vercel.app/',
-        preview: { cover: '/projects/mockly.webp', full: { src: '/projects/mockly-full.webp', height: 2789 } },
+        video: '/projects/mockly.mp4',
+        preview: { cover: '/projects/mockly.jpg' },
     },
     {
         slug: 'campusconnect',
@@ -291,6 +295,7 @@ const allProjects: Project[] = [
     },
     {
         slug: 'quinttech',
+        hidden: true,
         fact: { value: '1st', label: 'Client project' },
         categories: ['Frontend'],
         name: 'QuintTech',

@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import type { Project } from '@/lib/projects-data'
 import { cn } from '@/lib/utils'
+import { ProjectVideo } from './project-video'
 
 /* "learn-ex-client.vercel.app" or "host/path" */
 function addressBarText(url: string) {
@@ -11,7 +12,8 @@ function addressBarText(url: string) {
 
 /*
  * A project's screenshot inside a minimal browser window.
- * Grayscale until a parent `.group` is hovered; full-page shots scroll top to bottom on hover.
+ * Grayscale until a parent `.group` is hovered; full-page shots scroll top to bottom on hover,
+ * and projects with a walkthrough video play it (muted, no controls) when hovered.
  * Projects without screenshots get a typographic cover instead.
  */
 export function ProjectPreview({
@@ -50,7 +52,9 @@ export function ProjectPreview({
 
             {/* Viewport */}
             <div className={cn('preview-viewport relative aspect-[16/10] overflow-hidden bg-muted', viewportClassName)}>
-                {full ? (
+                {project.video && preview ? (
+                    <ProjectVideo src={project.video} poster={preview.cover} label={`${project.name} walkthrough`} />
+                ) : full ? (
                     <Image
                         src={full.src}
                         alt={`${project.name} live site`}

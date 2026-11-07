@@ -4,24 +4,21 @@ import { FaGithub } from 'react-icons/fa'
 import { projects, type Project } from '@/lib/projects-data'
 import { ProjectPreview } from './project-preview'
 
-/* Screen recording when there is one, otherwise the screenshot (scrolls on hover) or title cover */
+/* Walkthrough video when there is one (plays on hover), otherwise the screenshot (scrolls on hover) or title cover */
 function ProjectMedia({ project }: { project: Project }) {
     if (project.video) {
         return (
-            <div className="overflow-hidden rounded-xl border border-border bg-background">
-                <video
-                    src={project.video}
-                    poster={project.preview?.cover}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="metadata"
-                    className="aspect-[16/10] w-full bg-muted object-cover"
-                >
-                    {project.name} walkthrough
-                </video>
+            <div className="group">
+                <ProjectPreview
+                    project={project}
+                    sizes="(min-width: 1024px) 470px, 100vw"
+                    priority
+                    viewportClassName="aspect-video"
+                />
+                <p className="mt-3 hidden items-center gap-1.5 font-mono text-[11px] text-muted-foreground [@media(hover:hover)]:flex">
+                    <MousePointer2Icon className="size-3.5" />
+                    Hover to play the walkthrough
+                </p>
             </div>
         )
     }

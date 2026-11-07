@@ -204,8 +204,16 @@
     transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.group:hover .preview-shot {
+.group:hover .preview-shot,
+.preview-shot[data-playing] {
   filter: grayscale(0);
+}
+
+/* A project video opened full screen shows the whole frame, in colour, on black */
+video.preview-shot:fullscreen {
+  object-fit: contain;
+  filter: none;
+  background: #000;
 }
 
 /* Full-page shots scroll from top to bottom while hovered, and glide back when left */

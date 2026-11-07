@@ -1,30 +1,12 @@
 import Link from 'next/link'
 
-/* In date order */
+/* Most recent first: by the year each chapter ends, then the year it started */
 const timeline = [
     {
-        period: '2022 - 2026',
-        title: 'BS Software Engineering',
-        place: 'University of Sargodha',
-        detail: 'CGPA 3.75 / 4.00',
-    },
-    {
-        period: '2024',
-        title: 'Meta Front-End Developer Certificate',
-        place: 'Meta · Coursera',
-        detail: 'Professional Certificate',
-    },
-    {
-        period: '2024 - 2026',
-        title: 'Building Independently',
-        place: 'Full-stack, backend, and AI/ML projects',
-        detail: 'LearnEx · Mockly · CampusGuard · Vendora',
-    },
-    {
-        period: '2025',
-        title: 'CodeFusion Hackathon',
-        place: '2nd place',
-        detail: 'Built and shipped a working product under a hard deadline',
+        period: '2026',
+        title: 'DevWeekend Fellowship',
+        place: 'Developer fellowship',
+        detail: 'Silver Fellow',
     },
     {
         period: '2025 - 2026',
@@ -33,10 +15,28 @@ const timeline = [
         detail: 'Ranked #22 in Pakistan',
     },
     {
-        period: '2026',
-        title: 'DevWeekend Fellowship',
-        place: 'Developer fellowship',
-        detail: 'Silver Fellow',
+        period: '2024 - 2026',
+        title: 'Building Independently',
+        place: 'Full-stack, backend, and AI/ML projects',
+        detail: 'LearnEx · Mockly · CampusGuard · Vendora',
+    },
+    {
+        period: '2022 - 2026',
+        title: 'BS Software Engineering',
+        place: 'University of Sargodha',
+        detail: 'CGPA 3.75 / 4.00',
+    },
+    {
+        period: '2025',
+        title: 'CodeFusion Hackathon',
+        place: '2nd place',
+        detail: 'Built and shipped a working product under a hard deadline',
+    },
+    {
+        period: '2024',
+        title: 'Meta Front-End Developer Certificate',
+        place: 'Meta · Coursera',
+        detail: 'Professional Certificate',
     },
 ]
 
@@ -101,46 +101,53 @@ export function StorySection() {
                         keep building until it works.
                     </p>
 
-                    {/* Projects */}
+                    {/* Fundamentals */}
                     <p className="pt-4 font-mono text-xs uppercase tracking-wider text-primary">
-                        What I have built
+                        Starting with the fundamentals
                     </p>
 
                     <p>
-                        I channeled that practical mindset into building complete, production-grade applications:
+                        With no roadmap to follow, I needed a starting point of my own, and I chose C++.
+                        I began with the fundamentals of programming, learned the language itself, and
+                        then moved on to object-oriented programming. My seniors kept telling me how much
+                        data structures matter, so I learned those in C++ as well, and I never stopped
+                        practicing. To date, I have solved 350+ problems on LeetCode.
                     </p>
 
                     <p>
-                        <ProjectLink slug="learnex">LearnEx</ProjectLink> is my flagship
-                        full-stack e-learning ecosystem spanning three separate deployed applications:
-                        a student-facing platform, a dedicated administrative dashboard, and a robust
-                        backend server. It features 37 REST APIs, Redis caching layers, Stripe payment
-                        processing, real-time Socket.IO notifications, and 12-month Chart.js analytics.
+                        Building those fundamentals first is what lets me pick up any language with
+                        confidence. The concepts carry over, so moving on to JavaScript, TypeScript, and
+                        Python felt natural, and I now work in all of them.
                     </p>
 
                     <p>
-                        <ProjectLink slug="campusguard">CampusGuard</ProjectLink> was my
-                        BS final-year capstone project (awarded A+), developed under Dr. Muhammad
-                        Ramzan. We collected and labeled a custom dataset of 9,000+ images across 7
-                        suspicious activity classes and trained a hybrid ResNet50 + CBAM + custom head deep learning
-                        model (91% accuracy), leading to two research papers currently under review.
-                        I led the full-stack engineering, building a FastAPI service, AWS RDS PostgreSQL
-                        database, Amazon S3 evidence storage, and role-based incident workflows for
-                        Admins, Security Guards, and CSA to digitize campus safety.
+                        Once the basics felt solid, I wanted to test them under pressure. Contests and
+                        hackathons taught me something a classroom couldn&apos;t: how to
+                        learn quickly and build at a fast pace. At the CodeFusion Hackathon I took 2nd
+                        place and won a $100 prize, something I could not have imagined when I first
+                        started writing code.
+                    </p>
+
+                    {/* Community */}
+                    <p className="pt-4 font-mono text-xs uppercase tracking-wider text-primary">
+                        Learning by doing
                     </p>
 
                     <p>
-                        With <ProjectLink slug="mockly">Mockly</ProjectLink>, I built an
-                        AI-powered technical interview platform featuring Google Gemini AI evaluations,
-                        real-time voice transcription via the Web Speech API, and interactive analytics
-                        dashboards.
+                        Solving problems was one thing; building real products was another. In the
+                        final year of my degree, I joined DevWeekends, a community that guides
+                        students, fresh graduates, and working professionals to shape both their skills
+                        and their personality. Their mentors sharpened my MERN stack skills, and through
+                        their guided, learn-by-doing mentorship I built{' '}
+                        <ProjectLink slug="mockly">Mockly</ProjectLink>,{' '}
+                        <ProjectLink slug="campusguard">CampusGuard</ProjectLink>,{' '}
+                        <ProjectLink slug="vendora">Vendora</ProjectLink>, and{' '}
+                        <ProjectLink slug="learnex">LearnEx</ProjectLink>.
                     </p>
 
                     <p>
-                        With <ProjectLink slug="vendora">Vendora</ProjectLink>, I architected
-                        a production-grade multi-vendor marketplace across four deployment units,
-                        engineering autonomous seller storefronts, dual Stripe and PayPal payment flows,
-                        and a dedicated Socket.io microservice for instant buyer-seller messaging.
+                        More than any framework, DevWeekends made me accountable for my work. I learned
+                        to take responsibility for what I build, and I learned a lot along the way.
                     </p>
 
                     {/* Now */}
@@ -149,19 +156,30 @@ export function StorySection() {
                     </p>
 
                     <p>
-                        Having graduated in 2026 with a 3.75 CGPA, I am dedicated to backend architecture,
-                        system design, database engineering, and building resilient systems that scale.
+                        That sense of ownership is what drew me to open source. Having graduated in 2026
+                        with a 3.75 CGPA, I now work as an open-source developer on real-world projects.
+                        I contribute to{' '}
+                        <Link
+                            href="/open-source/pathment"
+                            className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                        >
+                            Pathment
+                        </Link>
+                        , a mentoring platform with 3,000+ active users.
                     </p>
 
                     <p>
-                        I spend my time studying distributed systems literature, working through{' '}
+                        From there, I wanted to go deeper into how large systems work. I am now exploring
+                        Jaeger, the CNCF distributed tracing project, where I am learning Go and backend
+                        engineering while working on distributed tracing, with the goal of contributing to
+                        it. Alongside that, I study distributed systems through{' '}
                         <Link
                             href="/blog#ddia"
                             className="italic text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
                         >
                             Designing Data-Intensive Applications
                         </Link>
-                        , practicing problem-solving on LeetCode, and building software that lasts.
+                        . I am still learning and exploring every day.
                     </p>
 
                     <blockquote className="!mt-10 border-l-2 border-primary pl-5 text-lg text-foreground italic sm:text-xl">

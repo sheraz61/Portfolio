@@ -19,11 +19,11 @@ const TOPICS = [
 
 type TopicKey = (typeof TOPICS)[number]['key']
 
-/* Example name + company typed into the empty blanks, so it's clear what goes where */
-const DEMOS: [string, string][] = [
-    ['Alex', 'Acme'],
-    ['Sara', 'Nova'],
-    ['Ali', 'Orbit'],
+/* Example name + company typed into the empty blanks, each with the topic it highlights, so it's clear what goes where */
+const DEMOS: [string, string, TopicKey][] = [
+    ['Alex', 'Acme', 'role'],
+    ['Sara', 'Nova', 'project'],
+    ['Ali', 'Orbit', 'hello'],
 ]
 
 /* Example texts each blank shows; invisible copies of them set the blank's width (the widest one wins) */
@@ -96,7 +96,12 @@ function useDemoTyping(enabled: boolean) {
         return () => clearTimeout(id)
     }, [step, enabled])
 
-    return enabled ? step : null
+    return {
+        /* What the blanks show while the demo runs; null once it has stopped */
+        typing: enabled ? step : null,
+        /* The topic of the example being shown; it stays on the last one after the demo stops */
+        topic: DEMOS[step.demo][2],
+    }
 }
 
 /*
@@ -154,11 +159,13 @@ function Composer() {
     const [name, setName] = useState('')
     const [company, setCompany] = useState('')
     const [touched, setTouched] = useState(false)
-    const [topic, setTopic] = useState<TopicKey>('role')
-    const chosen = TOPICS.find((t) => t.key === topic) ?? TOPICS[0]
+    // The topic the visitor clicked; until then the highlight follows the demo
+    const [pickedTopic, setPickedTopic] = useState<TopicKey | null>(null)
 
     // The demo runs until the visitor clicks into either blank
-    const demo = useDemoTyping(!reducedMotion && !touched && !name && !company)
+    const { typing: demo, topic: demoTopic } = useDemoTyping(!reducedMotion && !touched && !name && !company)
+    const topic = pickedTopic ?? demoTopic
+    const chosen = TOPICS.find((t) => t.key === topic) ?? TOPICS[0]
 
     const who = name.trim() ? `I'm ${name.trim()}${company.trim() ? ` from ${company.trim()}` : ''}, and ` : ''
     const body = `Hi Sheraz,\n\n${who}I'd like to talk about ${chosen.line}.\n\n`
@@ -196,10 +203,12 @@ function Composer() {
                                 type="button"
                                 role="radio"
                                 aria-checked={topic === t.key}
-                                onClick={() => setTopic(t.key)}
+                                onClick={() => setPickedTopic(t.key)}
                                 className={cn(
-                                    'cursor-pointer rounded-md px-1 transition-colors',
-                                    topic === t.key ? 'bg-foreground text-background' : 'text-foreground/40 hover:text-foreground'
+                                    'inline-block cursor-pointer rounded-md px-1 transition-[background-color,color,scale] duration-300 ease-out motion-reduce:transition-none',
+                                    topic === t.key
+                                        ? 'scale-[1.04] bg-foreground text-background'
+                                        : 'text-foreground/40 hover:text-foreground'
                                 )}
                             >
                                 {t.label}
