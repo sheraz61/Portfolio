@@ -364,3 +364,20 @@ export const featuredProjects = projects
 export function getProject(slug: string) {
     return projects.find((p) => p.slug === slug)
 }
+
+/**
+ * What search engines need to list a project's walkthrough video (VideoObject schema and the
+ * video sitemap). The upload date is read from the Cloudinary version, which is the upload time
+ * in Unix seconds (`.../upload/<transforms>/v1794076248/...`).
+ */
+export function projectVideo(project: Project) {
+    if (!project.video || !project.preview) return undefined
+    const version = project.video.match(/\/v(\d{10})\//)?.[1]
+    return {
+        title: `${project.name} walkthrough`,
+        description: project.featured?.summary ?? project.description,
+        contentUrl: project.video,
+        thumbnailUrl: project.preview.cover,
+        uploadDate: version ? new Date(Number(version) * 1000).toISOString() : undefined,
+    }
+}

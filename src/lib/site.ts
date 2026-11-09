@@ -9,9 +9,12 @@ export const site = {
     url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://sheraz.site').replace(/\/$/, ''),
     name: 'Sheraz Hussain',
     jobTitle: 'Full-Stack Software Engineer',
-    title: 'Sheraz Hussain | Full-Stack Software Engineer (MERN, Next.js)',
+    /** Every role the site presents; the Person schema lists them all as job titles */
+    roles: ['Full-Stack Software Engineer', 'Backend Engineer', 'Open Source Contributor'],
+    // Google shows about 60 characters of the title and 155 of the description, so the roles come first
+    title: 'Sheraz Hussain | Full-Stack & Backend Software Engineer, Open Source',
     description:
-        'Sheraz Hussain is a full-stack software engineer building secure APIs, real-time web apps and AI-powered products with TypeScript, React, Next.js, Node.js and MongoDB. Open to software engineering roles.',
+        'Sheraz Hussain is a full-stack software engineer, backend engineer and open source contributor building secure APIs, real-time web apps and AI products with TypeScript, Next.js, Node.js and MongoDB.',
     email: 'hsheraz271@gmail.com',
     locale: 'en_US',
     university: 'University of Sargodha',
@@ -22,6 +25,10 @@ export const site = {
         'Sheraz Hussain software engineer',
         'full-stack developer',
         'full-stack software engineer',
+        'backend engineer',
+        'backend software engineer',
+        'open source contributor',
+        'Sheraz Hussain open source',
         'MERN stack developer',
         'Next.js developer',
         'React developer',

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ProjectDetailSection } from '@/components/projects/project-detail-section'
 import { ContactSection } from '@/components/home/contact-section'
-import { getProject, projects } from '@/lib/projects-data'
+import { getProject, projectVideo, projects } from '@/lib/projects-data'
 import { absoluteUrl, pageMetadata } from '@/lib/site'
 import { JsonLd, breadcrumbSchema, personId } from '@/components/json-ld'
 
@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectPage({ params }: Props) {
     const project = getProject((await params).slug)
     if (!project) notFound()
+    const video = projectVideo(project)
 
     return (
         <main>
@@ -55,6 +56,20 @@ export default async function ProjectPage({ params }: Props) {
                         ...(project.preview && { image: absoluteUrl(project.preview.cover) }),
                         author: { '@id': personId },
                     },
+                    ...(video
+                        ? [
+                              {
+                                  '@context': 'https://schema.org',
+                                  '@type': 'VideoObject',
+                                  name: video.title,
+                                  description: video.description,
+                                  thumbnailUrl: video.thumbnailUrl,
+                                  contentUrl: video.contentUrl,
+                                  ...(video.uploadDate && { uploadDate: video.uploadDate }),
+                                  author: { '@id': personId },
+                              },
+                          ]
+                        : []),
                     breadcrumbSchema([
                         { name: 'Projects', path: '/projects' },
                         { name: project.name, path: `/projects/${project.slug}` },

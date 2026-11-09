@@ -22,7 +22,7 @@ export const personSchema = {
     url: site.url,
     image: absoluteUrl('/logo.png'),
     email: `mailto:${site.email}`,
-    jobTitle: site.jobTitle,
+    jobTitle: site.roles,
     description: site.description,
     knowsAbout: site.skills,
     alumniOf: { '@type': 'CollegeOrUniversity', name: site.university },
