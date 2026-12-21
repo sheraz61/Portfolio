@@ -38,6 +38,63 @@ export type OpenSourceProject = {
 /* Add a new project here, or a new merged PR to a project's list. */
 export const openSourceProjects: OpenSourceProject[] = [
     {
+        slug: 'scribe',
+        name: 'scribe-org',
+        org: 'Scribe',
+        avatar: 'https://avatars.githubusercontent.com/u/91636626?v=4',
+        url: 'https://github.com/scribe-org',
+        homepage: 'https://scri.be',
+        allPullRequestsUrl:
+            'https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Asheraz61+org%3Ascribe-org',
+        description:
+            'Open-source keyboards for language learners, with Scribe-Data extracting language data from Wikidata and Scribe-Server serving it for download.',
+        language: 'Python, Go',
+        license: 'GPL-3.0',
+        pullRequests: [
+            {
+                number: 759,
+                title: 'Custom contracts and output directories in query generation',
+                area: 'Scribe-Data CLI',
+                kind: 'Fix',
+                mergedAt: '2026-12-11',
+                url: 'https://github.com/scribe-org/Scribe-Data/pull/759',
+                additions: 51,
+                deletions: 8,
+                files: 3,
+                featured: {
+                    summary:
+                        'Generating Wikidata lexeme queries ignored --contracts-dir and always used the built-in contracts, and passing --output-dir crashed. Both directories are now read as paths, and a new test with a custom contract fails on main and passes with the fix.',
+                },
+            },
+            {
+                number: 146,
+                title: 'Remove unused atlas tool from make install-tools',
+                area: 'Scribe-Server',
+                kind: 'Fix',
+                mergedAt: '2026-12-10',
+                url: 'https://github.com/scribe-org/Scribe-Server/pull/146',
+                additions: 2,
+                deletions: 7,
+                files: 2,
+            },
+            {
+                number: 757,
+                title: 'Accept single string inputs in CLI validation',
+                area: 'Scribe-Data CLI',
+                kind: 'Fix',
+                mergedAt: '2026-12-10',
+                url: 'https://github.com/scribe-org/Scribe-Data/pull/757',
+                additions: 36,
+                deletions: 9,
+                files: 4,
+                featured: {
+                    summary:
+                        'The list and total commands passed -lang and -dt as plain strings, so validation checked each character on its own and rejected valid input. Single strings are now wrapped in a list, so scribe-data total -lang swedish -dt nouns works, with tests for both cases.',
+                },
+            },
+        ],
+    },
+    {
         slug: 'pathment',
         name: 'pathment/pathment',
         org: 'Pathment',
