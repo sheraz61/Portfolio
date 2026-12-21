@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { ArrowUpRightIcon } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRightIcon } from 'lucide-react'
 import { formatArticleDate, sectionLabel, type Article } from '@/lib/articles'
 import { cn } from '@/lib/utils'
 
@@ -11,7 +12,7 @@ function barHeights(id: string) {
 }
 
 /*
- * Cover for articles without an image, in the same style as the Medium covers:
+ * Cover for articles without an image:
  * dark background, small label, bold white title, and a bar motif. Sizes scale with the cover (cqw),
  * so it reads the same as a thumbnail or as a large lead image.
  */
@@ -90,15 +91,13 @@ export function ArticleMeta({ article, className }: { article: Article; classNam
 
 /*
  * List row: tags and date, title, summary, and a small cover that colours in on hover.
- * The whole row opens the article on Medium. Used on the home page and the Blog page.
+ * The whole row opens the article page. Used on the home page and the Blog page.
  */
 export function ArticleRow({ article }: { article: Article }) {
     return (
         <li>
-            <a
+            <Link
                 href={article.link}
-                target="_blank"
-                rel="noreferrer"
                 className="group flex items-start gap-6 border-b border-border py-6 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
                 <div className="min-w-0 flex-1">
@@ -116,7 +115,7 @@ export function ArticleRow({ article }: { article: Article }) {
                     sizes="160px"
                     className="hidden aspect-[16/10] w-40 shrink-0 rounded-lg sm:block"
                 />
-            </a>
+            </Link>
         </li>
     )
 }
@@ -124,10 +123,8 @@ export function ArticleRow({ article }: { article: Article }) {
 /* Magazine-style lead story: no box, rules above and below, big title beside the cover */
 export function ArticleLead({ article, label }: { article: Article; label?: string }) {
     return (
-        <a
+        <Link
             href={article.link}
-            target="_blank"
-            rel="noreferrer"
             className="group grid gap-6 border-y border-border py-8 outline-none focus-visible:ring-2 focus-visible:ring-ring md:grid-cols-[1fr_1.05fr] md:items-center md:gap-10"
         >
             <div className="order-2 md:order-1">
@@ -140,8 +137,8 @@ export function ArticleLead({ article, label }: { article: Article; label?: stri
                 </h2>
                 <p className="mt-4 line-clamp-3 text-pretty leading-relaxed text-muted-foreground">{article.description}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                    Read on Medium
-                    <ArrowUpRightIcon className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    Read article
+                    <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
             </div>
             <ArticleCover
@@ -149,6 +146,6 @@ export function ArticleLead({ article, label }: { article: Article; label?: stri
                 sizes="(min-width: 768px) 520px, 100vw"
                 className="order-1 aspect-[16/9] md:order-2"
             />
-        </a>
+        </Link>
     )
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/site'
 import { BlogSection } from '@/components/blog/blog-section'
-import { getArticles } from '@/lib/articles'
+import { getArticles } from '@/lib/blog'
 
 export const metadata: Metadata = pageMetadata({
     title: 'Writing',
@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default async function BlogPage() {
-    // Latest posts come from the Medium feed (refreshed every 6 hours), older ones from the saved archive
+    // Posts are the Markdown files in content/blog
     const articles = await getArticles()
 
     return (

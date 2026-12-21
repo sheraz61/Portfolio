@@ -1,10 +1,10 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ArrowUpRightIcon, BookOpenIcon, ChevronDownIcon, SearchIcon, XIcon } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRightIcon, BookOpenIcon, ChevronDownIcon, SearchIcon, XIcon } from 'lucide-react'
 import {
     DDIA_CHAPTERS,
-    MEDIUM_PROFILE,
     SECTIONS,
     formatArticleDate,
     type Article,
@@ -150,10 +150,8 @@ function DdiaSeries({ articles }: { articles: Article[] }) {
                                     <ul className="flex flex-col gap-1 pb-4 pl-11">
                                         {[...notes].reverse().map((a) => (
                                             <li key={a.id}>
-                                                <a
+                                                <Link
                                                     href={a.link}
-                                                    target="_blank"
-                                                    rel="noreferrer"
                                                     className="group/item -mx-2 flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted/60"
                                                 >
                                                     <span className="min-w-0 flex-1 text-pretty text-sm leading-snug text-foreground">
@@ -167,8 +165,8 @@ function DdiaSeries({ articles }: { articles: Article[] }) {
                                                     <span className="hidden shrink-0 font-mono text-[10px] text-muted-foreground sm:block">
                                                         {formatArticleDate(a.date)} · {a.readMinutes} min
                                                     </span>
-                                                    <ArrowUpRightIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-all group-hover/item:-translate-y-0.5 group-hover/item:translate-x-0.5 group-hover/item:text-foreground" />
-                                                </a>
+                                                    <ArrowRightIcon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-all group-hover/item:translate-x-0.5 group-hover/item:text-foreground" />
+                                                </Link>
                                             </li>
                                         ))}
                                     </ul>
@@ -185,15 +183,13 @@ function DdiaSeries({ articles }: { articles: Article[] }) {
                     <ul className="mt-2 flex flex-col gap-1">
                         {unassigned.map((a) => (
                             <li key={a.id}>
-                                <a
+                                <Link
                                     href={a.link}
-                                    target="_blank"
-                                    rel="noreferrer"
                                     className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-foreground transition-colors hover:bg-muted/60"
                                 >
                                     <span className="min-w-0 flex-1 truncate">{a.title}</span>
-                                    <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                                </a>
+                                    <ArrowRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                                </Link>
                             </li>
                         ))}
                     </ul>
@@ -254,18 +250,9 @@ export function BlogSection({ articles }: { articles: Article[] }) {
                         </h1>
                         <p className="mt-5 text-pretty leading-relaxed text-muted-foreground">
                             Notes from reading Designing Data-Intensive Applications, plus deep dives on system design,
-                            backend, frontend and DevOps. New articles show up here automatically from Medium.
+                            backend, frontend and DevOps.
                         </p>
                     </div>
-                    <a
-                        href={MEDIUM_PROFILE}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-foreground sm:self-auto"
-                    >
-                        Follow on Medium
-                        <ArrowUpRightIcon className="size-3.5" />
-                    </a>
                 </div>
 
                 {/* Search + filters */}

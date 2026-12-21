@@ -61,7 +61,7 @@ function NowReading({ articles }: { articles: Article[] }) {
     )
 }
 
-/* Latest three articles (fetched from Medium on the server) beside the current reading */
+/* Latest three articles (from content/blog) beside the current reading */
 export function ArticlesSection({ articles }: { articles: Article[] }) {
     const latest = articles.slice(0, 3)
 

@@ -2,13 +2,14 @@ import type { MetadataRoute } from 'next'
 import { projectVideo, projects } from '@/lib/projects-data'
 import { openSourceProjects } from '@/lib/open-source-data'
 import { absoluteUrl } from '@/lib/site'
+import { getArticles } from '@/lib/blog'
 
 // Next.js writes video titles and descriptions into the XML as they are, so escape them here
 const xml = (text: string) =>
     text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-// Served at /sitemap.xml. New projects and open source repos are picked up from the data files.
-export default function sitemap(): MetadataRoute.Sitemap {
+// Served at /sitemap.xml. New projects, open source repos and blog posts are picked up automatically.
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const now = new Date()
 
     const pages: MetadataRoute.Sitemap = [
@@ -50,5 +51,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
     }))
 
-    return [...pages, ...projectPages, ...openSourcePages]
+    const articlePages: MetadataRoute.Sitemap = (await getArticles()).map((a) => ({
+        url: absoluteUrl(a.link),
+        lastModified: new Date(`${a.date}T00:00:00Z`),
+        changeFrequency: 'yearly',
+        priority: 0.6,
+        ...(a.cover && { images: [xml(absoluteUrl(a.cover))] }),
+    }))
+
+    return [...pages, ...projectPages, ...openSourcePages, ...articlePages]
 }

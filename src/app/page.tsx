@@ -6,10 +6,10 @@ import { ArticlesSection } from '@/components/home/articles-section'
 import { BeyondSection } from '@/components/home/beyond-section'
 import { ContactSection } from '@/components/home/contact-section'
 import { getGitHubContributions } from '@/lib/github-contributions'
-import { getArticles } from '@/lib/articles'
+import { getArticles } from '@/lib/blog'
 
 export default async function Page() {
-  // Both are cached on the server: GitHub every 12 hours (null hides the widget), Medium every 6 hours
+  // GitHub is cached on the server for 12 hours (null hides the widget); articles are read from content/blog
   const [contributions, articles] = await Promise.all([getGitHubContributions(), getArticles()])
 
   return (
