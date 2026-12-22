@@ -63,7 +63,7 @@ What is surprising is the total amount of work the system ends up doing. It does
 
 The first real fix for this is backoff. Instead of retrying the instant a request fails, you wait, and you wait a bit longer after each failed attempt, up to some maximum cap.
 
-```bash
+```text
 sleep = min(cap, base * 2 ** attempt)
 ```
 
@@ -77,7 +77,7 @@ The fix for that is jitter, and it sounds backwards the first time you hear it. 
 
 The simplest version, full jitter, waits a random amount somewhere between zero and the backoff time, instead of always waiting the full amount.
 
-```bash
+```text
 sleep = random_between(0, min(cap, base * 2 ** attempt))
 ```
 
@@ -87,7 +87,7 @@ Running that same contention simulation with 100 clients competing for one row, 
 
 Full jitter isn’t the only version. **Equal jitter** always keeps half the backoff time fixed and only randomizes the other half, so you never get an unusually short sleep.
 
-```ini
+```text
 temp = min(cap, base * 2 ** attempt)
 sleep = temp / 2 + random_between(0, temp / 2)
 ```
@@ -96,7 +96,7 @@ The idea is to always keep some of the slowdown from the backoff itself. In prac
 
 **Decorrelated jitter** is the third option. Instead of basing the maximum wait purely on the attempt number, it grows the maximum wait based on the client’s own previous wait.
 
-```bash
+```text
 sleep = min(cap, random_between(base, previous_sleep * 3))
 ```
 

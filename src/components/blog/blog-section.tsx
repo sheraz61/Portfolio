@@ -124,7 +124,7 @@ function DdiaSeries({ articles }: { articles: Article[] }) {
                                 className="group flex w-full cursor-pointer items-baseline gap-4 py-4 text-left"
                             >
                                 {number}
-                                <span className="min-w-0 flex-1 font-semibold tracking-tight text-foreground decoration-foreground/30 underline-offset-4 group-hover:underline">
+                                <span className="min-w-0 flex-1 font-semibold tracking-tight text-foreground decoration-foreground/60 underline-offset-4 group-hover:underline">
                                     {chapter.title}
                                 </span>
                                 <span className="flex shrink-0 items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -152,9 +152,9 @@ function DdiaSeries({ articles }: { articles: Article[] }) {
                                             <li key={a.id}>
                                                 <Link
                                                     href={a.link}
-                                                    className="group/item -mx-2 flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-muted/60"
+                                                    className="group/item -mx-2 flex items-start gap-3 rounded-lg px-2 py-1.5"
                                                 >
-                                                    <span className="min-w-0 flex-1 text-pretty text-sm leading-snug text-foreground">
+                                                    <span className="min-w-0 flex-1 text-pretty text-sm leading-snug text-foreground decoration-foreground/60 underline-offset-4 group-hover/item:underline">
                                                         {a.title}
                                                         {a.isNew && (
                                                             <span className="ml-2 rounded-full bg-foreground px-1.5 py-0.5 align-middle font-mono text-[9px] uppercase text-background">
@@ -185,9 +185,9 @@ function DdiaSeries({ articles }: { articles: Article[] }) {
                             <li key={a.id}>
                                 <Link
                                     href={a.link}
-                                    className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-foreground transition-colors hover:bg-muted/60"
+                                    className="group -mx-2 flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-foreground"
                                 >
-                                    <span className="min-w-0 flex-1 truncate">{a.title}</span>
+                                    <span className="min-w-0 flex-1 truncate decoration-foreground/60 underline-offset-4 group-hover:underline">{a.title}</span>
                                     <ArrowRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
                                 </Link>
                             </li>

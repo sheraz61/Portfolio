@@ -49,7 +49,7 @@ function NeighbourLink({ article, direction }: { article?: Article; direction: '
                 {older ? 'Older' : 'Newer'}
                 {older && <ArrowRightIcon className="size-3.5" />}
             </span>
-            <span className="text-pretty font-semibold leading-snug tracking-tight text-foreground decoration-foreground/30 underline-offset-4 group-hover:underline">
+            <span className="text-pretty font-semibold leading-snug tracking-tight text-foreground decoration-foreground/60 underline-offset-4 group-hover:underline">
                 {article.title}
             </span>
         </Link>

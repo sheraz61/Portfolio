@@ -52,7 +52,7 @@ So normalization sounds like the obvious winner. It is not that simple, and the 
 
 If a user profile stores region 10, and the page needs to show “Washington, DC”, the application has to resolve that ID into the region’s name. In a relational database, that is usually done with a join.
 
-```vbnet
+```sql
 SELECT users.*, regions.region_name
 FROM users
 JOIN regions ON users.region_id = regions.id

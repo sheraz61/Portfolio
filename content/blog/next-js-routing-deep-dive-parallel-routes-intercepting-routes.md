@@ -80,7 +80,7 @@ An intercepting route lets you load a different route, while keeping the user in
 
 You build this with a folder named using a dot inside parentheses, like (.)photo, placed next to the route you’re intercepting. There are four versions of this convention, and each one tells Next.js how many folder levels up to look. One dot means the same level. Two dots means one level above. Two dots twice means two levels above. Three dots means start from the root app folder.
 
-```bash
+```text
 app/
   feed/
     page.tsx

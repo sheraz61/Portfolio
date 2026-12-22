@@ -102,7 +102,7 @@ export function ArticleRow({ article }: { article: Article }) {
             >
                 <div className="min-w-0 flex-1">
                     <ArticleMeta article={article} />
-                    <h3 className="mt-3 text-pretty text-lg font-semibold leading-snug tracking-tight text-foreground decoration-foreground/30 underline-offset-4 group-hover:underline sm:text-xl">
+                    <h3 className="mt-3 text-pretty text-lg font-semibold leading-snug tracking-tight text-foreground decoration-foreground/60 underline-offset-4 group-hover:underline sm:text-xl">
                         {article.title}
                     </h3>
                     <p className="mt-2 line-clamp-2 text-pretty text-sm leading-relaxed text-muted-foreground">
@@ -132,7 +132,7 @@ export function ArticleLead({ article, label }: { article: Article; label?: stri
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
                 )}
                 <ArticleMeta article={article} className="mt-3" />
-                <h2 className="mt-3 text-pretty text-3xl font-semibold leading-[1.1] tracking-tight text-foreground decoration-foreground/30 underline-offset-[6px] group-hover:underline sm:text-4xl">
+                <h2 className="mt-3 text-pretty text-3xl font-semibold leading-[1.1] tracking-tight text-foreground decoration-foreground/60 underline-offset-[6px] group-hover:underline sm:text-4xl">
                     {article.title}
                 </h2>
                 <p className="mt-4 line-clamp-3 text-pretty leading-relaxed text-muted-foreground">{article.description}</p>

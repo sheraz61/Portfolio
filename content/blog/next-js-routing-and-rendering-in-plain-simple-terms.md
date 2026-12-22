@@ -21,7 +21,7 @@ Next.js is a framework built on top of React. It gives you routing, data fetchin
 
 You create a new project with one command.
 
-```perl
+```bash
 npx create-next-app@latest my-app
 ```
 
@@ -167,7 +167,7 @@ This makes sense for personalized content. A social feed, a dashboard tied to a 
 
 If you want to force a route into this behavior manually, you can add this at the top of your page.
 
-```dart
+```typescript
 export const dynamic = "force-dynamic";
 ```
 

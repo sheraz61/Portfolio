@@ -78,10 +78,49 @@ export async function getArticles(): Promise<Article[]> {
     return readPosts().map(withoutBody)
 }
 
-/* Images load lazily, and external links open in a new tab */
+/* Names shown on the label at the top of each code block; anything else is shown as written */
+const LANGUAGE_LABELS: Record<string, string> = {
+    javascript: 'JavaScript',
+    js: 'JavaScript',
+    jsx: 'JSX',
+    typescript: 'TypeScript',
+    ts: 'TypeScript',
+    tsx: 'TSX',
+    bash: 'Bash',
+    sh: 'Shell',
+    sql: 'SQL',
+    json: 'JSON',
+    text: 'Text',
+    plaintext: 'Text',
+    python: 'Python',
+    go: 'Go',
+    yaml: 'YAML',
+    html: 'HTML',
+    css: 'CSS',
+}
+
+/*
+ * Images load lazily, external links open in a new tab, and each code block gets a language
+ * label. The label sits on the figure rather than inside <pre>, so scrolling code can't clip it.
+ */
 function rehypeArticleTweaks() {
     return (tree: Root) => {
         visit(tree, 'element', (node: Element) => {
+            // rehype-pretty-code writes its attributes with their HTML names (data-…), not as camelCase hast props
+            const prop = (el: Element | undefined, name: string) =>
+                el?.properties[name] ?? el?.properties[name.replace(/-([a-z])/g, (_, ch: string) => ch.toUpperCase())]
+            if (node.tagName === 'figure' && prop(node, 'data-rehype-pretty-code-figure') !== undefined) {
+                const pre = node.children.find((c): c is Element => c.type === 'element' && c.tagName === 'pre')
+                const lang = String(prop(pre, 'data-language') ?? '')
+                if (lang) {
+                    node.children.unshift({
+                        type: 'element',
+                        tagName: 'span',
+                        properties: { className: ['code-lang'] },
+                        children: [{ type: 'text', value: LANGUAGE_LABELS[lang] ?? lang }],
+                    })
+                }
+            }
             if (node.tagName === 'img') {
                 node.properties.loading = 'lazy'
                 node.properties.decoding = 'async'
