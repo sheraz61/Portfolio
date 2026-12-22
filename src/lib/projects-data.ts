@@ -97,8 +97,8 @@ const allProjects: Project[] = [
         ],
         github: 'https://github.com/sheraz61/learnex',
         vercel: 'https://learn-ex-client.vercel.app/',
-        video: cloudinaryVideo('v1794076248/learnex_mlls4u'),
-        preview: { cover: cloudinaryPoster('v1794076248/learnex_mlls4u') },
+        video: cloudinaryVideo('v1797942872/learnex-edited-v2_l6ieim'),
+        preview: { cover: cloudinaryPoster('v1797942872/learnex-edited-v2_l6ieim') },
         featured: {
             order: 1,
             tagline: 'E-learning platform',
