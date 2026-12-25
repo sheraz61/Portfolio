@@ -4,7 +4,7 @@ import { Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { Header } from '../components/Header'
 import { ThemeProvider } from '../components/theme-provider'
 import { JsonLd, personSchema, websiteSchema } from '../components/json-ld'
-import { site } from '../lib/site'
+import { feedAlternates, site } from '../lib/site'
 import './globals.css'
 
 const jakartaSans = Plus_Jakarta_Sans({
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   category: 'technology',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', types: feedAlternates },
   openGraph: {
     type: 'website',
     url: '/',
