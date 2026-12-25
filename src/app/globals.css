@@ -616,3 +616,23 @@ video.preview-shot:fullscreen {
   background: var(--muted);
   font-weight: 600;
 }
+
+/* ─── Home page project switcher: the new video fades in when another project is picked ─── */
+.showcase-fade {
+  animation: showcase-fade 0.45s ease-out;
+}
+
+@keyframes showcase-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Full screen shows the whole frame on black */
+video.showcase-video:fullscreen {
+  object-fit: contain;
+  background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-fade { animation: none; }
+}

@@ -10,11 +10,11 @@ export const site = {
     name: 'Sheraz Hussain',
     jobTitle: 'Full-Stack Software Engineer',
     /** Every role the site presents; the Person schema lists them all as job titles */
-    roles: ['Full-Stack Software Engineer', 'Backend Engineer', 'Open Source Contributor'],
+    roles: ['Full-Stack Software Engineer', 'Open Source Contributor'],
     // Google shows about 60 characters of the title and 155 of the description, so the roles come first
-    title: 'Sheraz Hussain | Full-Stack & Backend Software Engineer, Open Source',
+    title: 'Sheraz Hussain | Full-Stack Software Engineer, Open Source',
     description:
-        'Sheraz Hussain is a full-stack software engineer, backend engineer and open source contributor building secure APIs, real-time web apps and AI products with TypeScript, Next.js, Node.js and MongoDB.',
+        'Sheraz Hussain is a full-stack software engineer and open source contributor, interested in backend, system design and distributed systems. He builds secure APIs, real-time web apps and AI products with TypeScript, Next.js and Node.js.',
     email: 'hsheraz271@gmail.com',
     locale: 'en_US',
     university: 'University of Sargodha',

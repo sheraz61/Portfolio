@@ -154,10 +154,11 @@ export function HeroSection({ activity }: { activity?: ReactNode }) {
                         <p className="mt-5 text-xl leading-snug text-muted-foreground sm:text-2xl">
                             <span className="sr-only">
                                 Full-stack software engineer who builds secure APIs, real-time web apps, AI-powered
-                                products and clean interfaces.
+                                products and clean interfaces. Interested in backend, system design and distributed
+                                systems.
                             </span>
                             <span aria-hidden>
-                                Full-stack engineer who builds
+                                Full-stack software engineer who builds
                                 <span className="block min-h-[1.375em] font-medium text-foreground">
                                     {typed}
                                     <span className="hero-caret" />
@@ -167,9 +168,9 @@ export function HeroSection({ activity }: { activity?: ReactNode }) {
 
                         {/* Intro */}
                         <p className="mt-4 max-w-lg text-pretty leading-relaxed text-muted-foreground">
-                            I like understanding how things work, then turning that into software people can
-                            actually use, with TypeScript, React, Next.js, Node.js and modern databases.
-                            Currently exploring system design and software architecture.
+                            I build complete products with TypeScript, React, Next.js, Node.js and modern
+                            databases. I&apos;m most interested in the backend: system design, distributed systems
+                            and how data moves between services. I write about them as I learn.
                         </p>
 
                         {/* Actions */}

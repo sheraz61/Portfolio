@@ -4,14 +4,8 @@ import type { Project } from '@/lib/projects-data'
 import { cn } from '@/lib/utils'
 import { ProjectVideo } from './project-video'
 
-/* "learn-ex-client.vercel.app" or "host/path" */
-function addressBarText(url: string) {
-    const { host, pathname } = new URL(url)
-    return pathname === '/' ? host : host + pathname
-}
-
 /*
- * A project's screenshot inside a minimal browser window.
+ * A project's video or screenshot in a plain rounded panel, the same frame the home page uses.
  * Grayscale until a parent `.group` is hovered; full-page shots scroll top to bottom on hover,
  * and projects with a walkthrough video play it (muted, no controls) when hovered.
  * Projects without screenshots get a typographic cover instead.
@@ -31,26 +25,12 @@ export function ProjectPreview({
     viewportClassName?: string
 }) {
     const preview = project.preview
-    const pageUrl = preview?.url ?? project.vercel
     const full = preview?.full
     // Longer pages scroll for longer, so the speed feels the same on every card
     const scrollSeconds = full ? Math.min(9, Math.max(4, (full.height / 1200) * 1.8)) : 0
 
     return (
-        <div className={cn('overflow-hidden rounded-xl border border-border bg-background', className)}>
-            {/* Window bar */}
-            <div className="flex items-center gap-3 border-b border-border bg-muted/50 px-3 py-2">
-                <span aria-hidden className="flex gap-1.5">
-                    <span className="size-2 rounded-full bg-foreground/15" />
-                    <span className="size-2 rounded-full bg-foreground/15" />
-                    <span className="size-2 rounded-full bg-foreground/15" />
-                </span>
-                <span className="min-w-0 flex-1 truncate rounded-md bg-background px-2.5 py-0.5 text-center font-mono text-[10px] text-muted-foreground">
-                    {pageUrl ? addressBarText(pageUrl) : `${project.slug} · source on GitHub`}
-                </span>
-            </div>
-
-            {/* Viewport */}
+        <div className={cn('overflow-hidden rounded-xl bg-black ring-1 ring-border', className)}>
             <div className={cn('preview-viewport relative aspect-[16/10] overflow-hidden bg-muted', viewportClassName)}>
                 {project.video && preview ? (
                     <ProjectVideo src={project.video} poster={preview.cover} label={`${project.name} walkthrough`} />
