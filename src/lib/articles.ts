@@ -42,6 +42,8 @@ export type Article = {
     link: string
     /** YYYY-MM-DD */
     date: string
+    /** YYYY-MM-DD, when a published post was last changed; front matter `updated` */
+    updated?: string
     readMinutes: number
     description: string
     tags: string[]

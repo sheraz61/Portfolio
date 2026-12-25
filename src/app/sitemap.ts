@@ -53,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const articlePages: MetadataRoute.Sitemap = (await getArticles()).map((a) => ({
         url: absoluteUrl(a.link),
-        lastModified: new Date(`${a.date}T00:00:00Z`),
+        lastModified: new Date(`${a.updated ?? a.date}T00:00:00Z`),
         changeFrequency: 'yearly',
         priority: 0.6,
         ...(a.cover && { images: [xml(absoluteUrl(a.cover))] }),
