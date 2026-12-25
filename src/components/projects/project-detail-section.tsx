@@ -3,24 +3,13 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, MousePointer2Icon } fr
 import { FaGithub } from 'react-icons/fa'
 import { projects, type Project } from '@/lib/projects-data'
 import { ProjectPreview } from './project-preview'
+import { ShowcaseVideo } from '@/components/home/showcase-video'
 
-/* Walkthrough video when there is one (plays on hover), otherwise the screenshot (scrolls on hover) or title cover */
+/* Walkthrough video when there is one (plays while on screen), otherwise the screenshot (scrolls on hover) or title cover */
 function ProjectMedia({ project }: { project: Project }) {
-    if (project.video) {
-        return (
-            <div className="group">
-                <ProjectPreview
-                    project={project}
-                    sizes="(min-width: 1024px) 470px, 100vw"
-                    priority
-                    viewportClassName="aspect-video"
-                />
-                <p className="mt-3 hidden items-center gap-1.5 font-mono text-[11px] text-muted-foreground [@media(hover:hover)]:flex">
-                    <MousePointer2Icon className="size-3.5" />
-                    Hover to play the walkthrough
-                </p>
-            </div>
-        )
+    // The same player as the home page: plays while on screen, with play and full screen buttons
+    if (project.video && project.preview) {
+        return <ShowcaseVideo src={project.video} poster={project.preview.cover} name={project.name} />
     }
 
     const scrolls = Boolean(project.preview?.full)
