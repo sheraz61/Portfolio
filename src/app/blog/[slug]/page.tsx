@@ -5,7 +5,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from 'lucide-react'
 import { getArticle, getArticleSlugs } from '@/lib/blog'
 import { DDIA_CHAPTERS, type Article } from '@/lib/articles'
 import { absoluteUrl, pageMetadata, site } from '@/lib/site'
-import { JsonLd, breadcrumbSchema, personId } from '@/components/json-ld'
+import { JsonLd, breadcrumbSchema, personId, websiteId } from '@/components/json-ld'
 import { ArticleMeta } from '@/components/writing/article-parts'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -21,14 +21,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const post = await getArticle((await params).slug)
     if (!post) return {}
     const { article } = post
+    const base = pageMetadata({
+        title: article.title,
+        description: article.description,
+        path: article.link,
+        type: 'article',
+        // The title card from ./opengraph-image.tsx
+        image: { url: `${article.link}/opengraph-image`, width: 1200, height: 630, alt: article.title },
+    })
     return {
-        ...pageMetadata({
-            title: article.title,
-            description: article.description,
-            path: article.link,
+        ...base,
+        openGraph: {
+            ...base.openGraph,
             type: 'article',
-            ...(article.cover && { image: { url: article.cover, alt: article.title } }),
-        }),
+            publishedTime: article.date,
+            modifiedTime: article.updated ?? article.date,
+            authors: [site.url],
+            tags: article.tags,
+        },
         keywords: article.tags,
         authors: [{ name: site.name, url: site.url }],
     }
@@ -76,6 +86,9 @@ export default async function ArticlePage({ params }: Props) {
                         headline: article.title,
                         description: article.description,
                         datePublished: article.date,
+                        dateModified: article.updated ?? article.date,
+                        inLanguage: 'en',
+                        isPartOf: { '@id': websiteId },
                         url: absoluteUrl(article.link),
                         mainEntityOfPage: absoluteUrl(article.link),
                         keywords: article.tags.join(', '),
