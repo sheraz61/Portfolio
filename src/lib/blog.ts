@@ -19,7 +19,8 @@ import { SECTIONS, type Article, type SectionKey } from './articles'
  *
  * Front matter:
  *   title, date (YYYY-MM-DD), description, tags[], sections[] (first one is the home section),
- *   ddiaChapter (optional), cover (optional, e.g. /images/blog/<slug>/fig-01.png), draft (optional)
+ *   ddiaChapter (optional), cover (optional, e.g. /images/blog/<slug>/fig-01.png), draft (optional),
+ *   updated (optional, YYYY-MM-DD: set it when you change a published post, so search engines see it)
  */
 
 const CONTENT_DIR = join(process.cwd(), 'content/blog')
@@ -36,7 +37,8 @@ function readPost(file: string, now: number): Post | null {
     if (!data.title || !data.date) throw new Error(`content/blog/${file} needs a title and a date in its front matter`)
 
     // YAML turns an unquoted 2026-12-21 into a Date
-    const date = data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date)
+    const toDay = (value: unknown) => (value instanceof Date ? value.toISOString().slice(0, 10) : String(value))
+    const date = toDay(data.date)
     const sections = ((data.sections ?? []) as string[]).filter((s): s is SectionKey => SECTION_KEYS.has(s as SectionKey))
     const words = content.split(/\s+/).filter(Boolean).length
     const ageDays = (now - new Date(`${date}T00:00:00Z`).getTime()) / 86_400_000
@@ -47,6 +49,7 @@ function readPost(file: string, now: number): Post | null {
         link: `/blog/${slug}`,
         title: String(data.title),
         date,
+        ...(data.updated && { updated: toDay(data.updated) }),
         readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
         description: String(data.description ?? ''),
         tags: (data.tags ?? []) as string[],
@@ -159,6 +162,11 @@ export async function getArticle(slug: string) {
         newer: newer && withoutBody(newer),
         older: older && withoutBody(older),
     }
+}
+
+/** Every published article with its Markdown body, newest first: for the RSS feed and llms-full.txt */
+export async function getArticlesWithBody(): Promise<(Article & { body: string })[]> {
+    return readPosts()
 }
 
 export async function getArticleSlugs() {
