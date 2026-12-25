@@ -7,8 +7,8 @@ import { absoluteUrl, site } from './site'
 
 /*
  * Plain-language facts about Sheraz, built from the same data the pages use, so they can't drift.
- * Answer engines (Google AI Overviews, ChatGPT, Perplexity) quote short, direct answers: the FAQ on
- * /about, its FAQPage schema and /llms.txt all read from here.
+ * Answer engines (ChatGPT, Perplexity, Google AI Overviews) quote short, direct answers; /llms.txt
+ * lists these under "Questions and answers".
  * Keep every answer true and checkable; nothing here should be rounded up.
  */
 
@@ -78,17 +78,4 @@ export async function getFaqs(): Promise<Faq[]> {
             answer: `Email ${site.email}, or reach him on LinkedIn (${site.socials.linkedin}) or GitHub (${site.socials.github}). His resume is at ${absoluteUrl('/resume.pdf')}.`,
         },
     ]
-}
-
-/** FAQPage structured data for the same questions shown on the page */
-export function faqSchema(faqs: Faq[]) {
-    return {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.question,
-            acceptedAnswer: { '@type': 'Answer', text: f.answer },
-        })),
-    }
 }

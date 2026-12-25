@@ -31,7 +31,7 @@ async function summary() {
         '',
         '## Pages',
         '',
-        `- [About](${absoluteUrl('/about')}): background, what he is looking for, and answers to common questions`,
+        `- [About](${absoluteUrl('/about')}): background and what he is looking for`,
         `- [Projects](${absoluteUrl('/projects')}): everything he has built, with walkthrough videos`,
         `- [Open source](${absoluteUrl('/open-source')}): merged pull requests, each linked to GitHub`,
         `- [Blog](${absoluteUrl('/blog')}): articles on backend engineering and system design`,

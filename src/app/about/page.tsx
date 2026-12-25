@@ -3,8 +3,6 @@ import { absoluteUrl, pageMetadata } from '@/lib/site'
 import { JsonLd, breadcrumbSchema, personId } from '@/components/json-ld'
 import { StorySection } from '@/components/about/story-section'
 import { LookingForSection } from '@/components/about/looking-for-section'
-import { FaqSection } from '@/components/about/faq-section'
-import { faqSchema, getFaqs } from '@/lib/profile'
 
 export const metadata: Metadata = pageMetadata({
     title: 'About',
@@ -14,8 +12,7 @@ export const metadata: Metadata = pageMetadata({
     type: 'profile',
 })
 
-export default async function AboutPage() {
-    const faqs = await getFaqs()
+export default function AboutPage() {
     return (
         <main>
             <JsonLd
@@ -27,12 +24,10 @@ export default async function AboutPage() {
                         mainEntity: { '@id': personId },
                     },
                     breadcrumbSchema([{ name: 'About', path: '/about' }]),
-                    faqSchema(faqs),
                 ]}
             />
             <StorySection />
             <LookingForSection />
-            <FaqSection faqs={faqs} />
         </main>
     )
 }
